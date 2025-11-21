@@ -1,4 +1,4 @@
-// Grab elements
+// Get elements
 const taskTitleInput = document.getElementById("taskTitle");
 const taskCategorySelect = document.getElementById("taskCategory");
 const taskDueInput = document.getElementById("taskDue");
@@ -20,6 +20,7 @@ addTaskBtn.addEventListener("click", () => {
     return;
   }
 
+  // Create list item
   const li = document.createElement("li");
   li.className = "task-item";
   li.dataset.category = category;
@@ -41,17 +42,19 @@ addTaskBtn.addEventListener("click", () => {
   tasksContainer.appendChild(li);
   updateEmptyState();
 
+  // Reset fields
   taskTitleInput.value = "";
   taskDueInput.value = "";
 
-  // Completed checkbox
+  // Mark complete
   const checkbox = li.querySelector(".task-checkbox");
   checkbox.addEventListener("change", () => {
     li.classList.toggle("completed", checkbox.checked);
   });
 
-  // Delete button
-  li.querySelector(".delete-btn").addEventListener("click", () => {
+  // Delete task
+  const deleteBtn = li.querySelector(".delete-btn");
+  deleteBtn.addEventListener("click", () => {
     li.remove();
     updateEmptyState();
   });
@@ -59,12 +62,12 @@ addTaskBtn.addEventListener("click", () => {
   applyFilter(currentFilter);
 });
 
-// Update empty state
+// Show/hide "No tasks yet"
 function updateEmptyState() {
   emptyState.style.display = tasksContainer.children.length === 0 ? "block" : "none";
 }
 
-// Filters
+// Filter buttons
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => b.classList.remove("active"));
@@ -75,11 +78,16 @@ filterButtons.forEach((btn) => {
   });
 });
 
+// Apply filter
 function applyFilter(filter) {
   const tasks = tasksContainer.querySelectorAll(".task-item");
 
   tasks.forEach((task) => {
     const category = task.dataset.category;
-    task.style.display = filter === "All" || filter === category ? "flex" : "none";
+    if (filter === "All" || filter === category) {
+      task.style.display = "flex";
+    } else {
+      task.style.display = "none";
+    }
   });
 }
